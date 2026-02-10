@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>New Horizons Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+body{margin:0;font-family:system-ui,Arial;background:#0b1020;color:#e8ecff}
+header{padding:14px 18px;background:#12183a;border-bottom:1px solid #24306a;display:flex;justify-content:space-between;align-items:center}
+main{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 56px)}
+aside{padding:12px;background:#0f1533;border-right:1px solid #24306a}
+input,button{width:100%;padding:12px;margin-bottom:10px;border-radius:10px;border:none;font-weight:700}
+input{background:#0b1020;color:#e8ecff;border:1px solid #24306a}
+button{background:#5fd1ff;color:#001018;cursor:pointer}
+button.secondary{background:#1b2358;color:#e8ecff}
+section{background:#050812;display:flex;flex-direction:column}
+iframe{flex:1;border:none;background:#000}
+small{color:#9aa6ff}
+footer{font-size:12px;color:#9aa6ff;padding:8px 12px;background:#050812;border-top:1px solid #24306a}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌌 New Horizons Engine</h1>
+  <small>Paste‑a‑URL game loader</small>
+</header>
+<main>
+  <aside>
+    <input id="urlInput" placeholder="Paste game URL (HTML5 / web game)" />
+    <button onclick="loadURL()">▶ Load in Engine</button>
+    <button class="secondary" onclick="openNewTab()">↗ Open in New Tab</button>
+    <button class="secondary" onclick="clearFrame()">❌ Clear</button>
+    <small>
+      ⚠️ Many sites block embedding for security.<br>
+      If a game doesn’t load, use “Open in New Tab”.<br><br>
+      ✅ Works best with:<br>
+      • itch.io HTML5 embeds<br>
+      • GitHub Pages games<br>
+      • Your own projects
+    </small>
+  </aside>
+  <section>
+    <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+  </section>
+</main>
+<footer>
+  New Horizons Engine — non‑commercial launcher. Games remain owned by their creators.
+</footer>
+<script>
+const frame=document.getElementById('frame');
+const input=document.getElementById('urlInput');
+function loadURL(){
+  const url=input.value.trim();
+  if(!url) return alert('Paste a URL first');
+  frame.src=url;
+}
+function openNewTab(){
+  const url=input.value.trim();
+  if(!url) return alert('Paste a URL first');
+  window.open(url,'_blank');
+}
+function clearFrame(){frame.src='about:blank'}
+</script>
+</body>
+</html>
